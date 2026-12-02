@@ -4,9 +4,9 @@ import { SessionForm, emptyDraft } from "@/components/SessionForm";
 export const Route = createFileRoute("/_authenticated/nueva")({
   head: () => ({
     meta: [
-      { title: "Nueva sesión · GymLog" },
+      { title: "Nueva sesión · Gym Bro" },
       { name: "description", content: "Registrá una nueva sesión de entrenamiento rápido." },
-      { property: "og:title", content: "Nueva sesión · GymLog" },
+      { property: "og:title", content: "Nueva sesión · Gym Bro" },
       { property: "og:description", content: "Registrá una nueva sesión de entrenamiento." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

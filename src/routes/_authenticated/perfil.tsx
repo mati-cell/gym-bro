@@ -21,12 +21,12 @@ import { formatDate } from "@/lib/workout";
 export const Route = createFileRoute("/_authenticated/perfil")({
   head: () => ({
     meta: [
-      { title: "Mi perfil · GymLog" },
+      { title: "Mi perfil · Gym Bro" },
       {
         name: "description",
         content: "Peso, altura, objetivo y evolución corporal usados por el agente de IA.",
       },
-      { property: "og:title", content: "Mi perfil · GymLog" },
+      { property: "og:title", content: "Mi perfil · Gym Bro" },
       { property: "og:description", content: "Datos personales y evolución de peso corporal." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -73,10 +73,7 @@ function ProfilePage() {
       const userId = userData.user!.id;
       const [{ data: profile }, { data: logs }] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
-        supabase
-          .from("body_weight_logs")
-          .select("*")
-          .order("logged_on", { ascending: true }),
+        supabase.from("body_weight_logs").select("*").order("logged_on", { ascending: true }),
       ]);
       return { userId, profile, logs: logs ?? [] };
     },
@@ -134,7 +131,7 @@ function ProfilePage() {
     toast.success("Peso registrado");
   }
 
-  const chart = (data?.logs ?? []).map((l: any) => ({
+  const chart = (data?.logs ?? []).map((l) => ({
     fecha: formatDate(l.logged_on),
     peso: Number(l.weight_kg),
   }));
@@ -227,7 +224,10 @@ function ProfilePage() {
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chart} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
                 <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" />
-                <XAxis dataKey="fecha" tick={{ fontSize: 11, fill: "var(--color-muted-foreground)" }} />
+                <XAxis
+                  dataKey="fecha"
+                  tick={{ fontSize: 11, fill: "var(--color-muted-foreground)" }}
+                />
                 <YAxis
                   domain={["dataMin - 2", "dataMax + 2"]}
                   tick={{ fontSize: 11, fill: "var(--color-muted-foreground)" }}

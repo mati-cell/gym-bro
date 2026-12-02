@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/_authenticated/historial")({
   head: () => ({
     meta: [
-      { title: "Historial · GymLog" },
+      { title: "Historial · Gym Bro" },
       { name: "description", content: "Todas tus sesiones de entrenamiento ordenadas por fecha." },
-      { property: "og:title", content: "Historial · GymLog" },
+      { property: "og:title", content: "Historial · Gym Bro" },
       { property: "og:description", content: "Línea de tiempo de tus entrenos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -43,7 +43,11 @@ function History() {
       <h1 className="text-2xl font-bold">Historial</h1>
 
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant={filter ? "secondary" : "default"} onClick={() => setFilter(null)}>
+        <Button
+          size="sm"
+          variant={filter ? "secondary" : "default"}
+          onClick={() => setFilter(null)}
+        >
           Todas
         </Button>
         {ACTIONS.map((a) => (
@@ -65,7 +69,9 @@ function History() {
       ) : (
         <div className="space-y-3">
           {sessions.map((s) => {
-            const exercises = [...(s.session_exercises ?? [])].sort((a, b) => a.position - b.position);
+            const exercises = [...(s.session_exercises ?? [])].sort(
+              (a, b) => a.position - b.position,
+            );
             return (
               <Link key={s.id} to="/sesion/$id" params={{ id: s.id }} className="surface block p-4">
                 <div className="flex items-baseline justify-between">
@@ -73,7 +79,9 @@ function History() {
                     {s.day_number ? `Día ${s.day_number}` : "Sesión"}
                     {s.title ? ` · ${s.title}` : ""}
                   </span>
-                  <span className="text-xs text-muted-foreground">{formatDate(s.session_date)}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {formatDate(s.session_date)}
+                  </span>
                 </div>
                 <ul className="mt-3 space-y-2 text-sm">
                   {exercises.map((ex) => (

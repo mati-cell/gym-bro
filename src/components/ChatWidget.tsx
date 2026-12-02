@@ -110,7 +110,12 @@ export function ChatWidget() {
               }}
               className="max-h-32 min-h-11 resize-none"
             />
-            <Button size="icon" className="size-11 shrink-0" disabled={busy} onClick={() => void send()}>
+            <Button
+              size="icon"
+              className="size-11 shrink-0"
+              disabled={busy}
+              onClick={() => void send()}
+            >
               <Send className="size-4" />
             </Button>
           </div>

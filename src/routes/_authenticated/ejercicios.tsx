@@ -23,12 +23,12 @@ import { actionLabel, formatDate, formatPlan } from "@/lib/workout";
 export const Route = createFileRoute("/_authenticated/ejercicios")({
   head: () => ({
     meta: [
-      { title: "Evolución por ejercicio · GymLog" },
+      { title: "Evolución por ejercicio · Gym Bro" },
       {
         name: "description",
         content: "Gráfico de progresión de peso y repeticiones por ejercicio.",
       },
-      { property: "og:title", content: "Evolución por ejercicio · GymLog" },
+      { property: "og:title", content: "Evolución por ejercicio · Gym Bro" },
       { property: "og:description", content: "Progresión de cargas y notas de técnica." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -75,7 +75,9 @@ function ExerciseView() {
     const name = selected || names[0];
     return (data ?? [])
       .filter((r) => r.name === name)
-      .sort((a, b) => (a.sessions?.session_date ?? "").localeCompare(b.sessions?.session_date ?? ""));
+      .sort((a, b) =>
+        (a.sessions?.session_date ?? "").localeCompare(b.sessions?.session_date ?? ""),
+      );
   }, [data, selected, names]);
 
   const chartData = current.map((r) => ({
@@ -113,7 +115,10 @@ function ExerciseView() {
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
                 <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" />
-                <XAxis dataKey="fecha" tick={{ fontSize: 11, fill: "var(--color-muted-foreground)" }} />
+                <XAxis
+                  dataKey="fecha"
+                  tick={{ fontSize: 11, fill: "var(--color-muted-foreground)" }}
+                />
                 <YAxis tick={{ fontSize: 11, fill: "var(--color-muted-foreground)" }} />
                 <Tooltip
                   contentStyle={{

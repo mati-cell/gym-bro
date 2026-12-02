@@ -7,9 +7,9 @@ import { actionLabel, formatDate, formatPlan, type SessionRow } from "@/lib/work
 export const Route = createFileRoute("/_authenticated/")({
   head: () => ({
     meta: [
-      { title: "Inicio · GymLog" },
+      { title: "Inicio · Gym Bro" },
       { name: "description", content: "Resumen de tu último entreno y accesos rápidos." },
-      { property: "og:title", content: "Inicio · GymLog" },
+      { property: "og:title", content: "Inicio · Gym Bro" },
       { property: "og:description", content: "Resumen de tu último entreno y accesos rápidos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -50,7 +50,10 @@ function Dashboard() {
       <h1 className="text-2xl font-bold">Hola 👋</h1>
 
       <div className="grid grid-cols-2 gap-3">
-        <Link to="/nueva" className="surface flex flex-col gap-2 p-4 transition-colors hover:bg-accent">
+        <Link
+          to="/nueva"
+          className="surface flex flex-col gap-2 p-4 transition-colors hover:bg-accent"
+        >
           <PlusCircle className="size-6 text-primary" />
           <span className="font-display font-semibold">Nueva sesión</span>
         </Link>

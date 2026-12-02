@@ -66,13 +66,7 @@ function num(v: string) {
   return Number.isFinite(n) ? n : null;
 }
 
-export function SessionForm({
-  initial,
-  sessionId,
-}: {
-  initial: DraftSession;
-  sessionId?: string;
-}) {
+export function SessionForm({ initial, sessionId }: { initial: DraftSession; sessionId?: string }) {
   const [draft, setDraft] = useState<DraftSession>(initial);
   const [saving, setSaving] = useState(false);
   const navigate = useNavigate();
@@ -114,7 +108,11 @@ export function SessionForm({
           .eq("session_id", id);
         if (delErr) throw delErr;
       } else {
-        const { data, error } = await supabase.from("sessions").insert(payload).select("id").single();
+        const { data, error } = await supabase
+          .from("sessions")
+          .insert(payload)
+          .select("id")
+          .single();
         if (error) throw error;
         id = data.id;
       }

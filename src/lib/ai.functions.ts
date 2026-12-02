@@ -1,8 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Database } from "@/integrations/supabase/types";
 
-const AI_URL = "https://ai.gateway.lovable.dev/v1/chat/completions";
-const DEFAULT_MODEL = "google/gemini-3.6-flash";
+// The app talks to any OpenAI-compatible chat-completions endpoint.
+// `AI_GATEWAY_URL` and `AI_GATEWAY_API_KEY` are the recommended configuration.
+const DEFAULT_AI_URL = "https://ai.gateway.lovable.dev/v1/chat/completions";
+const AI_URL = process.env["AI_GATEWAY_URL"] || DEFAULT_AI_URL;
+const DEFAULT_MODEL = process.env["AI_DEFAULT_MODEL"] || "google/gemini-3.6-flash";
 
 export type ParsedExercise = {
   name: string;
@@ -26,8 +31,8 @@ export type ParsedSession = {
 
 type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 
-async function callGemini(model: string, messages: ChatMessage[], temperature = 0.4) {
-  const apiKey = process.env["LOVABLE_API_KEY"];
+async function callAI(model: string, messages: ChatMessage[], temperature = 0.4) {
+  const apiKey = process.env["AI_GATEWAY_API_KEY"] || process.env["LOVABLE_API_KEY"];
   if (!apiKey) throw new Error("Falta la API key del gateway de IA en el servidor.");
 
   const res = await fetch(AI_URL, {
@@ -53,17 +58,16 @@ async function callGemini(model: string, messages: ChatMessage[], temperature = 
   return json.choices?.[0]?.message?.content?.trim() ?? "";
 }
 
-type SupabaseCtx = { supabase: any; userId: string };
+type SupabaseCtx = { supabase: SupabaseClient<Database>; userId: string };
 
 function normalizeModel(model: string | null | undefined): string {
   if (!model) return DEFAULT_MODEL;
-  // Modelos guardados sin prefijo de proveedor (o de NVIDIA NIM) se normalizan.
+  // Modelos guardados sin prefijo de proveedor se normalizan.
   if (model.startsWith("google/") || model.startsWith("openai/")) return model;
   if (model.startsWith("gemini")) return `google/${model}`;
   if (model.startsWith("gpt")) return `openai/${model}`;
   return DEFAULT_MODEL;
 }
-
 
 async function buildUserContext({ supabase, userId }: SupabaseCtx) {
   const [{ data: profile }, { data: weights }, { data: sessions }, { data: pending }] =
@@ -127,7 +131,7 @@ export const askAgent = createServerFn({ method: "POST" })
       ].join("\n"),
     };
 
-    const reply = await callGemini(model, [system, ...data.messages], 0.5);
+    const reply = await callAI(model, [system, ...data.messages], 0.5);
     return { reply, model };
   });
 
@@ -180,7 +184,7 @@ Reglas:
 - Fechas dd/mm/yyyy => YYYY-MM-DD.`,
     };
 
-    const raw = await callGemini(model, [system, { role: "user", content: data.text }], 0.1);
+    const raw = await callAI(model, [system, { role: "user", content: data.text }], 0.1);
     const match = raw.match(/\{[\s\S]*\}/);
     if (!match) throw new Error("El agente no devolvió un JSON válido. Probá de nuevo.");
     try {

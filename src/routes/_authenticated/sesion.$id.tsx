@@ -10,9 +10,9 @@ import type { SessionRow } from "@/lib/workout";
 export const Route = createFileRoute("/_authenticated/sesion/$id")({
   head: () => ({
     meta: [
-      { title: "Editar sesión · GymLog" },
+      { title: "Editar sesión · Gym Bro" },
       { name: "description", content: "Editá o borrá una sesión de entrenamiento registrada." },
-      { property: "og:title", content: "Editar sesión · GymLog" },
+      { property: "og:title", content: "Editar sesión · Gym Bro" },
       { property: "og:description", content: "Editá una sesión de entrenamiento registrada." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

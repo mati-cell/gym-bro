@@ -1,3 +1,16 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+.output
+.vinxi
+.tanstack/
+.nitro
+.wrangler/
+.dev.vars
+
 # Logs
 logs
 *.log
@@ -7,18 +20,16 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-.output
-.vinxi
-.tanstack/**
-.nitro
-*.local
+# Environment variables (never commit real credentials)
+.env
+.env.local
+.env.*.local
+.env.*
+!.env.example
 
-# Wrangler / Cloudflare
-.wrangler/
-.dev.vars
+# Supabase local state
+supabase/.temp/
+supabase/.branches/
 
 # Editor directories and files
 .vscode/*

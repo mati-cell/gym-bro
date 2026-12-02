@@ -10,9 +10,9 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Entrar · GymLog" },
+      { title: "Entrar · Gym Bro" },
       { name: "description", content: "Acceso privado a tu registro de rutinas de gimnasio." },
-      { property: "og:title", content: "Entrar · GymLog" },
+      { property: "og:title", content: "Entrar · Gym Bro" },
       { property: "og:description", content: "Acceso privado a tu registro de rutinas." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -66,7 +66,7 @@ function AuthPage() {
           <span className="flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
             <Dumbbell className="size-7" />
           </span>
-          <h1 className="text-3xl font-bold">GymLog</h1>
+          <h1 className="text-3xl font-bold">Gym Bro</h1>
           <p className="text-sm text-muted-foreground">Tu registro de entrenos, privado.</p>
         </div>
 

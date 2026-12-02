@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Sparkles } from "lucide-react";
-import { parseWorkoutText } from "@/lib/ai.functions";
+import { parseWorkoutText, type ParsedExercise, type ParsedSession } from "@/lib/ai.functions";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
@@ -12,13 +12,16 @@ import type { ActionValue } from "@/lib/workout";
 export const Route = createFileRoute("/_authenticated/importar")({
   head: () => ({
     meta: [
-      { title: "Importar rutina · GymLog" },
+      { title: "Importar rutina · Gym Bro" },
       {
         name: "description",
         content: "Pegá tu rutina escrita en WhatsApp y el agente la convierte en datos.",
       },
-      { property: "og:title", content: "Importar rutina · GymLog" },
-      { property: "og:description", content: "Convertí texto de WhatsApp en una sesión estructurada." },
+      { property: "og:title", content: "Importar rutina · Gym Bro" },
+      {
+        property: "og:description",
+        content: "Convertí texto de WhatsApp en una sesión estructurada.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -28,7 +31,7 @@ export const Route = createFileRoute("/_authenticated/importar")({
 
 const str = (v: unknown) => (v == null ? "" : String(v));
 
-function toDraft(parsed: any): DraftSession {
+function toDraft(parsed: ParsedSession): DraftSession {
   const exercises = Array.isArray(parsed?.exercises) ? parsed.exercises : [];
   return {
     day_number: str(parsed?.day_number),
@@ -36,7 +39,7 @@ function toDraft(parsed: any): DraftSession {
     title: str(parsed?.title),
     notes: str(parsed?.notes),
     exercises: exercises.length
-      ? exercises.map((ex: any) => ({
+      ? exercises.map((ex: ParsedExercise) => ({
           ...emptyExercise(),
           name: str(ex?.name),
           muscle_group: str(ex?.muscle_group),

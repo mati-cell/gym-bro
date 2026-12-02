@@ -31,7 +31,7 @@ function AppLayout() {
             <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <Dumbbell className="size-4" />
             </span>
-            <span className="font-display text-lg font-bold">GymLog</span>
+            <span className="font-display text-lg font-bold">Gym Bro</span>
           </Link>
           <button
             aria-label="Cerrar sesión"
